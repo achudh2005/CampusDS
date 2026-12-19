@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusDS - Student Management</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">CampusDS</div>
+                <div class="sidebar-subtitle">Smart Campus Management</div>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="/dashboard.html">Dashboard</a></li>
+                <li><a href="/students.html" class="active">Student Management</a></li>
+                <li><a href="/booking.html">Lab and Facility Booking</a></li>
+                <li><a href="/service_requests.html">Service Request Management</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                Linked List + Hash Table
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Student Management</h1>
+                    <p>Stored in SQLite, displayed via Singly Linked List, searched via Hash Table</p>
+                </div>
+            </div>
+
+            <div id="student-alert" class="alert"></div>
+
+            <!-- Register / Update Student Form -->
+            <div class="card">
+                <div class="card-title">
+                    <span id="form-heading">Register Student</span>
+                </div>
+                <form id="student-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="student-id">Student ID</label>
+                            <input type="text" id="student-id" placeholder="e.g. ST001" required maxlength="30">
+                        </div>
+                        <div class="form-group">
+                            <label for="student-name">Student Name</label>
+                            <input type="text" id="student-name" placeholder="Full name" required maxlength="95">
+                        </div>
+                        <div class="form-group">
+                            <label for="student-dept">Department</label>
+                            <input type="text" id="student-dept" placeholder="e.g. MCA" required maxlength="60">
+                        </div>
+                        <div class="form-group">
+                            <label for="student-semester">Semester</label>
+                            <input type="number" id="student-semester" min="1" max="12" placeholder="1 - 12" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-email">Email</label>
+                            <input type="email" id="student-email" placeholder="student@campus.edu" required maxlength="95">
+                        </div>
+                        <div class="form-group">
+                            <label for="student-phone">Phone Number</label>
+                            <input type="text" id="student-phone" placeholder="e.g. 9876543210" required maxlength="20">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" id="student-submit-btn" class="btn btn-primary">Register Student</button>
+                        <button type="button" id="student-cancel-btn" class="btn btn-secondary" style="display: none;" onclick="cancelEditStudent()">Cancel Update</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Search Student via Hash Table -->
+            <div class="card">
+                <div class="card-title">
+                    <span>Search Student (Hash Table Lookup)</span>
+                </div>
+                <form id="search-form" class="search-bar">
+                    <input type="text" id="search-student-id" placeholder="Enter Student ID (e.g. ST001)">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                    <button type="button" class="btn btn-secondary" onclick="clearStudentSearch()">Clear</button>
+                </form>
+                <div id="search-result" style="margin-top: 16px; display: none;"></div>
+            </div>
+
+            <!-- Display All Students via Linked List -->
+            <div class="card">
+                <div class="card-title">
+                    <span>Registered Students (Linked List Traversal)</span>
+                    <span id="student-count" class="badge badge-progress">0 Students</span>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Department</th>
+                                <th>Semester</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-table-body">
+                            <tr>
+                                <td colspan="7" class="empty-state">Loading students...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/students.js"></script>
+</body>
+</html>

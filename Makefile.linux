@@ -1,0 +1,49 @@
+# CampusDS Makefile (Linux GCC)
+
+CC = gcc
+CFLAGS = -Wall -Wextra -O2 -Iconfig -Ibackend
+LDFLAGS = -lpthread -ldl
+
+VENDOR_OBJS = build/sqlite3.o build/cJSON.o
+
+APP_SRCS = \
+	backend/main.c \
+	backend/server/server.c \
+	backend/common/database.c \
+	backend/common/utils.c \
+	backend/student/student.c \
+	backend/student/linkedlist.c \
+	backend/student/hashtable.c \
+	backend/booking/booking.c \
+	backend/booking/queue.c \
+	backend/service/service.c \
+	backend/service/priorityqueue.c
+
+TARGET = campusds
+
+all: dirs $(TARGET)
+
+dirs:
+	mkdir -p build database
+
+build/sqlite3.o: backend/vendor/sqlite3.c backend/vendor/sqlite3.h
+	$(CC) -c -O2 backend/vendor/sqlite3.c -o build/sqlite3.o
+
+build/cJSON.o: backend/vendor/cJSON.c backend/vendor/cJSON.h
+	$(CC) -c -O2 backend/vendor/cJSON.c -o build/cJSON.o
+
+$(TARGET): $(VENDOR_OBJS) $(APP_SRCS)
+	$(CC) $(CFLAGS) $(APP_SRCS) $(VENDOR_OBJS) -o $(TARGET) $(LDFLAGS)
+
+test: dirs
+	$(CC) $(CFLAGS) tests/test_linkedlist.c backend/student/linkedlist.c -o build/test_linkedlist
+	$(CC) $(CFLAGS) tests/test_hashtable.c backend/student/hashtable.c -o build/test_hashtable
+	$(CC) $(CFLAGS) tests/test_queue.c backend/booking/queue.c -o build/test_queue
+	$(CC) $(CFLAGS) tests/test_priorityqueue.c backend/service/priorityqueue.c -o build/test_priorityqueue
+	./build/test_linkedlist
+	./build/test_hashtable
+	./build/test_queue
+	./build/test_priorityqueue
+
+clean:
+	rm -rf build $(TARGET) campusds.pid

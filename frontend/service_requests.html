@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusDS - Service Request Management</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">CampusDS</div>
+                <div class="sidebar-subtitle">Smart Campus Management</div>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="/dashboard.html">Dashboard</a></li>
+                <li><a href="/students.html">Student Management</a></li>
+                <li><a href="/booking.html">Lab and Facility Booking</a></li>
+                <li><a href="/service_requests.html" class="active">Service Request Management</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                Priority Queue (Binary Max Heap)
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Service Request Management</h1>
+                    <p>Requests are prioritized using a Binary Max Heap (High &gt; Medium &gt; Low; older requests first on ties)</p>
+                </div>
+            </div>
+
+            <div id="service-alert" class="alert"></div>
+
+            <!-- Submit Service Request Form -->
+            <div class="card">
+                <div class="card-title">
+                    <span>Submit Service Request</span>
+                </div>
+                <form id="service-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="service-student-id">Student ID</label>
+                            <input type="text" id="service-student-id" placeholder="e.g. ST001" required maxlength="30">
+                        </div>
+                        <div class="form-group">
+                            <label for="service-category">Request Category</label>
+                            <select id="service-category" required>
+                                <option value="">Select Category</option>
+                                <option value="Electrical">Electrical</option>
+                                <option value="Computer">Computer</option>
+                                <option value="Furniture">Furniture</option>
+                                <option value="Plumbing">Plumbing</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="service-priority">Priority</label>
+                            <select id="service-priority" required>
+                                <option value="3">High (3)</option>
+                                <option value="2" selected>Medium (2)</option>
+                                <option value="1">Low (1)</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="service-description">Description</label>
+                            <textarea id="service-description" rows="2" placeholder="Describe the maintenance or technical issue..." required maxlength="250"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Submit Service Request</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Process Highest Priority Request (Max Heap Root) -->
+            <div class="card">
+                <div class="card-title">
+                    <span>Process Next Highest-Priority Request (Max Heap Root)</span>
+                    <span id="pending-services-count" class="badge badge-pending">0 Pending</span>
+                </div>
+                <div id="heap-top-box" class="highlight-box">
+                    <span class="empty-state" style="padding: 4px;">Checking priority queue...</span>
+                </div>
+            </div>
+
+            <!-- Display All Service Requests -->
+            <div class="card">
+                <div class="card-title">
+                    <span>All Service Requests</span>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Student ID</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Priority</th>
+                                <th>Submitted Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="services-table-body">
+                            <tr>
+                                <td colspan="8" class="empty-state">Loading service requests...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/services.js"></script>
+</body>
+</html>

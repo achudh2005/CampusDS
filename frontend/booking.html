@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusDS - Lab and Facility Booking</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">CampusDS</div>
+                <div class="sidebar-subtitle">Smart Campus Management</div>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="/dashboard.html">Dashboard</a></li>
+                <li><a href="/students.html">Student Management</a></li>
+                <li><a href="/booking.html" class="active">Lab and Facility Booking</a></li>
+                <li><a href="/service_requests.html">Service Request Management</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                Linked-List Queue (FIFO)
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Lab and Facility Booking</h1>
+                    <p>Pending booking requests are queued and processed in strict FIFO (First In, First Out) order</p>
+                </div>
+            </div>
+
+            <div id="booking-alert" class="alert"></div>
+
+            <!-- Available Laboratories -->
+            <div class="card">
+                <div class="card-title">
+                    <span>Available Laboratories</span>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Lab ID</th>
+                                <th>Lab Name</th>
+                                <th>Location</th>
+                                <th>Capacity</th>
+                                <th>Availability</th>
+                            </tr>
+                        </thead>
+                        <tbody id="labs-table-body">
+                            <tr>
+                                <td colspan="5" class="empty-state">Loading laboratories...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Request Booking Form -->
+            <div class="card">
+                <div class="card-title">
+                    <span>Request Lab Booking</span>
+                </div>
+                <form id="booking-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="booking-student-id">Student ID</label>
+                            <input type="text" id="booking-student-id" placeholder="e.g. ST001" required maxlength="30">
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-lab">Laboratory</label>
+                            <select id="booking-lab" required>
+                                <option value="">Select Laboratory</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-date">Booking Date</label>
+                            <input type="date" id="booking-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-slot">Time Slot</label>
+                            <select id="booking-slot" required>
+                                <option value="">Select Time Slot</option>
+                                <option value="09:00 AM - 10:00 AM">09:00 AM - 10:00 AM</option>
+                                <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+                                <option value="11:00 AM - 12:00 PM">11:00 AM - 12:00 PM</option>
+                                <option value="01:00 PM - 02:00 PM">01:00 PM - 02:00 PM</option>
+                                <option value="02:00 PM - 03:00 PM">02:00 PM - 03:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Submit Booking Request</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Process Next Booking in FIFO Queue -->
+            <div class="card">
+                <div class="card-title">
+                    <span>Process Next Pending Booking (FIFO Queue Front)</span>
+                    <span id="pending-queue-count" class="badge badge-pending">0 Pending</span>
+                </div>
+                <div id="fifo-front-box" class="highlight-box">
+                    <span class="empty-state" style="padding: 4px;">Checking pending queue...</span>
+                </div>
+            </div>
+
+            <!-- All Bookings Table -->
+            <div class="card">
+                <div class="card-title">
+                    <span>All Lab Bookings</span>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Student ID</th>
+                                <th>Lab Name</th>
+                                <th>Booking Date</th>
+                                <th>Time Slot</th>
+                                <th>Status</th>
+                                <th>Actions (FIFO)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookings-table-body">
+                            <tr>
+                                <td colspan="7" class="empty-state">Loading bookings...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/booking.js"></script>
+</body>
+</html>

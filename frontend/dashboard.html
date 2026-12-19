@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusDS - Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">CampusDS</div>
+                <div class="sidebar-subtitle">Smart Campus Management</div>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="/dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="/students.html">Student Management</a></li>
+                <li><a href="/booking.html">Lab and Facility Booking</a></li>
+                <li><a href="/service_requests.html">Service Request Management</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                C Backend + SQLite + DSA
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>CampusDS Dashboard</h1>
+                    <p>Live campus summary backed by C Data Structures and SQLite</p>
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="loadDashboardStats()">Refresh Stats</button>
+            </div>
+
+            <div id="dashboard-alert" class="alert"></div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Students</div>
+                    <div class="stat-value" id="stat-students">0</div>
+                </div>
+                <div class="stat-card stat-cyan">
+                    <div class="stat-label">Total Laboratories</div>
+                    <div class="stat-value" id="stat-labs">0</div>
+                </div>
+                <div class="stat-card stat-green">
+                    <div class="stat-label">Total Bookings</div>
+                    <div class="stat-value" id="stat-bookings">0</div>
+                </div>
+                <div class="stat-card stat-amber">
+                    <div class="stat-label">Pending Bookings</div>
+                    <div class="stat-value" id="stat-pending-bookings">0</div>
+                </div>
+                <div class="stat-card stat-red">
+                    <div class="stat-label">Pending Service Requests</div>
+                    <div class="stat-value" id="stat-pending-services">0</div>
+                </div>
+            </div>
+
+            <div class="overview-grid">
+                <div class="module-box">
+                    <div>
+                        <span class="dsa-tag">Linked List + Hash Table</span>
+                        <h3>1. Student Management</h3>
+                        <p>Register, update, delete, and display students using a Singly Linked List, with fast O(1) average lookup by Student ID using a Hash Table.</p>
+                    </div>
+                    <a href="/students.html" class="btn btn-primary">Open Student Management</a>
+                </div>
+
+                <div class="module-box">
+                    <div>
+                        <span class="dsa-tag">Linked-List Queue (FIFO)</span>
+                        <h3>2. Lab and Facility Booking</h3>
+                        <p>Submit lab booking requests, prevent schedule conflicts, and approve or reject pending requests strictly in First-In, First-Out order.</p>
+                    </div>
+                    <a href="/booking.html" class="btn btn-primary">Open Lab Booking</a>
+                </div>
+
+                <div class="module-box">
+                    <div>
+                        <span class="dsa-tag">Binary Max Heap</span>
+                        <h3>3. Service Request Management</h3>
+                        <p>Submit campus maintenance requests with High, Medium, or Low priority and process the most urgent requests first using a Max Heap.</p>
+                    </div>
+                    <a href="/service_requests.html" class="btn btn-primary">Open Service Requests</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

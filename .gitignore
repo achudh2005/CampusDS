@@ -1,0 +1,16 @@
+# Compiled binaries and object files
+build/
+*.exe
+*.o
+campusds
+campusds.pid
+
+# Runtime database (auto-created on startup)
+database/*.db
+database/*.db-shm
+database/*.db-wal
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
