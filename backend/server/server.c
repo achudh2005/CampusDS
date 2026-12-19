@@ -224,8 +224,15 @@ static void route_api_request(SOCKET client_socket, const char *method,
 // Read a complete HTTP request from client_socket and dispatch it.
 static void handle_client_connection(SOCKET client_socket) {
     // Set receive timeout (5 seconds) so broken clients cannot hang the server
+#ifdef _WIN32
     DWORD timeout_ms = 5000;
     setsockopt(client_socket, SOL_SOCKET, SO_RCVTIMEO, (const char *)&timeout_ms, sizeof(timeout_ms));
+#else
+    struct timeval recv_tv;
+    recv_tv.tv_sec = 5;
+    recv_tv.tv_usec = 0;
+    setsockopt(client_socket, SOL_SOCKET, SO_RCVTIMEO, &recv_tv, sizeof(recv_tv));
+#endif
 
     char *buffer = (char *)malloc(HTTP_RECV_BUFFER_SIZE + 1);
     if (buffer == NULL) {
